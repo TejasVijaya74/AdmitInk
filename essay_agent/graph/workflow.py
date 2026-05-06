@@ -8,6 +8,17 @@ from essay_agent.agents.critic import critic_node
 def create_essay_workflow():
     workflow = StateGraph(AgentState)
 
+
+    # In your workflow definition:
+    workflow.add_conditional_edges(
+    "critic",
+    should_continue,
+    {
+        "writer": "writer",
+        "end": END
+    }
+        )
+
     # Add Nodes
     workflow.add_node("miner", story_miner_node)
     workflow.add_node("architect", architect_node)
@@ -29,3 +40,12 @@ def create_essay_workflow():
     )
 
     return workflow.compile()
+
+def should_continue(state: AgentState):
+    # Logic to decide if we exit or revise
+    if len(state["critic_feedback"]) > 3:
+        return "writer"  # Send back for revision
+    return "end"
+
+
+
