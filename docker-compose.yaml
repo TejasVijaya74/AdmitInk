@@ -1,16 +1,29 @@
 version: '3.8'
+
 services:
   redis:
-    image: redis/redis-stack-server:latest # Includes JSON/Search modules for LangGraph
+    image: redis/redis-stack-server:latest
     ports:
       - "6379:6379"
+    networks:
+      - admitink-network
 
   api:
     build: .
     ports:
       - "8000:8000"
     environment:
-      - REDIS_URL=redis://redis:6379
+      # These variables are pulled from your local .env file
       - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - REDIS_URL=redis://redis:6379
+      - LANGSMITH_TRACING=${LANGSMITH_TRACING:-false}
+      - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
     depends_on:
       - redis
+    networks:
+      - admitink-network
+
+networks:
+  admitink-network:
+    driver: bridge
