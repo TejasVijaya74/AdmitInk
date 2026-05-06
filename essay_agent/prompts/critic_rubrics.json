@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "introspection": "Does the writer demonstrate self-awareness and personal growth?",
+    "specificity": "Are there unique sensory details (sights, sounds, smells)?",
+    "cliches": "Is the essay free of phrases like 'Since the dawn of time' or 'At its core'?",
+    "voice": "Does it sound like an authentic high school student, not a corporate robot?"
+  },
+  "passing_score": 3,
+  "scale": "1-5"
+}
